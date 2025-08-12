@@ -1,0 +1,72 @@
+## Chapter 1
+
+### 1.2
+
+```{r}
+dpois(x = 3, lambda = 5)
+0:12
+dpois(x = 0:12, lambda = 5)
+barplot(dpois(x = 0:12, lambda = 5),
+        names.arg = 0:12, col = 'red')
+```
+
+### 1.3
+
+```{r}
+genotype = c("AA","AO","BB","AO","OO","AO","AA","BO","BO",
+             "AO","BB","AO","BO","AB","OO","AB","BB","AO","AO")
+table(genotype)
+genotypeF = factor(genotype)
+levels(genotypeF)
+table(genotypeF)
+rbinom(15, prob = 0.5, size = 1)
+rbinom(12, prob = 2/3, size = 1)
+rbinom(1, prob = 2/3, size = 12)
+
+set.seed(235569515)
+rbinom(1, prob = 0.3, size = 15)
+probabilities = dbinom(0:15, prob = 0.3, size = 15)
+round(probabilities, 2)
+barplot(probabilities, names.arg = 0:15, col = 'red')
+```
+
+##### 1.3.3: compare the binomial and Poisson distributions.
+
+What is the probability of observing $k = {0, 1, ..., 12}$ mutations in a genome
+of size $n = 10^4$ nucleotides and a mutation rate of $p = 5 x 10^{-4}$ per
+nucleotide?
+
+```{r}
+p = 5/10000
+n = 10000
+```
+
+$$\binom{n}{k}p^k(1-p)^{n-k}$$
+
+```{r}
+dbinom(0:12, prob = p, size = n)
+```
+
+$$\frac{(np)^ke^{-k}}{k!}$$
+
+```{r}
+dpois(0:12, lambda = n*p)
+```
+
+The outputs here are very similar, but not exactly identical. The larger n is,
+the closer they will be, because the binomial functions converges on the Poisson
+as $n$ goes to infinity. If you're interested in a proof, I found a reasonably
+accessible one
+[here](https://medium.com/@andrew.chamberlain/deriving-the-poisson-distribution-from-the-binomial-distribution-840cc1668239).
+
+```{r}
+rbinom(1, prob = p, size = n)
+simulations = rbinom(300000, prob = p, size = n)
+barplot(table(simulations), col = 'lavender')
+```
+
+```{r}
+bin_vec = rbinom(50, 1, 0.01)
+pois_tot = rpois(1, 0.5)
+```
+
